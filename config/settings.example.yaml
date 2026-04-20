@@ -1,0 +1,73 @@
+# RAG + Agent project settings template
+# Usage:
+# 1) Copy to config/settings.yaml
+# 2) Fill environment variables in .env
+# 3) Never commit real keys
+
+project:
+  name: "rag-agent"
+  env: "dev"
+
+llm:
+  provider: "deepseek"            # deepseek | openai | azure | ollama
+  model: "deepseek-chat"
+  base_url: "${LLM_BASE_URL}"
+  api_key: "${LLM_API_KEY}"
+  temperature: 0.0
+  max_tokens: 4096
+
+embedding:
+  provider: "qwen"                # qwen | openai | azure | ollama
+  model: "text-embedding-v3"
+  dimensions: 1024
+  base_url: "${EMBEDDING_BASE_URL}"
+  api_key: "${EMBEDDING_API_KEY}"
+
+vision_llm:
+  enabled: true
+  provider: "qwen"
+  model: "qwen-vl-max"
+  base_url: "${VISION_BASE_URL}"
+  api_key: "${VISION_API_KEY}"
+  max_image_size: 2048
+
+vector_store:
+  provider: "chroma"              # chroma | qdrant | pinecone
+  persist_directory: "./data/db/chroma"
+  collection_name: "knowledge_hub"
+
+retrieval:
+  dense_top_k: 20
+  sparse_top_k: 20
+  fusion_top_k: 10
+  rrf_k: 60
+
+rerank:
+  enabled: true
+  provider: "llm"                 # none | cross_encoder | llm
+  model: "deepseek-chat"
+  top_k: 5
+
+evaluation:
+  enabled: false
+  provider: "custom"              # ragas | custom
+  metrics:
+    - "hit_rate"
+    - "mrr"
+    - "faithfulness"
+
+observability:
+  log_level: "INFO"
+  trace_enabled: true
+  trace_file: "./logs/traces.jsonl"
+  structured_logging: true
+
+ingestion:
+  chunk_size: 1000
+  chunk_overlap: 200
+  splitter: "recursive"            # recursive | semantic | fixed_length
+  batch_size: 100
+  chunk_refiner:
+    use_llm: true
+  metadata_enricher:
+    use_llm: true

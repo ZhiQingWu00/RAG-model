@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rag-agent-ai"
+version = "0.1.0"
+description = "Minimal runnable scaffold for RAG + Agent project"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "wu" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-q"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
